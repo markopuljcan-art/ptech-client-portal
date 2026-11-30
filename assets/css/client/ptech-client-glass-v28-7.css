@@ -1,0 +1,1247 @@
+/* PTech V28.8 — the approved clear-glass material across the client portal.
+ * Loaded after the page styles. Layout, text, images and native controls keep
+ * their original geometry. Only the background behind a surface is blurred.
+ * The homepage keeps its approved V28.6 material and interaction rules.
+ */
+/* The fixed atmosphere belongs to the isolated main column and extends over
+ * the viewport. Give its sibling sidebar an explicit foreground layer, as
+ * the other page styles already do, so that the scene stays behind the menu.
+ * Keep the existing breakpoint, saved width and compact mode; body-level
+ * dialogs and the resize handle retain their higher layers.
+ */
+@media (min-width: 1101px) {
+  html body.ptech-glass-v287.portal-desktop .dashboard.desktop-layout > .desktop-sidebar {
+    z-index: 30;
+  }
+}
+
+html body.ptech-glass-v287 {
+  --g287-page: #14171b;
+  --g287-surface: rgba(17,25,35,.18);
+  --g287-inset: rgba(17,25,35,.10);
+  --g287-control: rgba(24,32,44,.24);
+  --g287-modal: rgba(21,27,36,.82);
+  --g287-solid: #1a2029;
+  --g287-solid-inset: #252d38;
+  --g287-border: rgba(236,241,249,.19);
+  --g287-edge: rgba(255,255,255,.39);
+  --g287-ink: #f5f6f8;
+  --g287-muted: #d8dde5;
+  --g287-gold: #d7b15e;
+  --g287-gold-soft: rgba(215,177,94,.13);
+  --g287-primary: linear-gradient(135deg,rgba(48,73,98,.78),rgba(27,45,64,.86));
+  --g287-primary-ink: #ffffff;
+  --g287-blur: 8px;
+  --g287-shadow: 0 5px 18px rgba(0,0,0,.12),
+    inset 0 1px 0 rgba(255,255,255,.31),
+    inset 1px 0 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(255,255,255,.06);
+  --g287-inset-shadow: inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -1px 0 rgba(0,0,0,.08);
+  --g287-sidebar: rgba(23,29,38,.40);
+  --g287-header: rgba(21,27,36,.40);
+  --g287-header-solid: #1a2029;
+  --g287-logout: #e3bc6b;
+  --g287-logout-bg: rgba(215,177,94,.15);
+  --g287-toggle: #d7b15e;
+  --g287-toggle-icon: #1d2530;
+  --g287-fog-core: rgba(0,0,0,.30);
+  --g287-fog-mid: rgba(0,0,0,.246);
+  --g287-fog-edge: rgba(0,0,0,.072);
+  --g287-line-strength: .28;
+  --g287-particle-strength: .32;
+  --g287-track: rgba(240,245,255,.15);
+}
+html[data-theme="light"] body.ptech-glass-v287,
+html body.ptech-glass-v287.light-mode {
+  --g287-page: #d7d5d0;
+  --g287-surface: rgba(255,255,255,.12);
+  --g287-inset: rgba(255,255,255,.06);
+  --g287-control: rgba(255,255,252,.20);
+  --g287-modal: rgba(242,242,239,.86);
+  --g287-solid: #f4f4f2;
+  --g287-solid-inset: #e8e9e8;
+  --g287-border: rgba(112,115,121,.18);
+  --g287-edge: rgba(255,255,255,.76);
+  --g287-ink: #20252c;
+  --g287-muted: #384452;
+  --g287-gold: #b68728;
+  --g287-gold-soft: rgba(206,164,67,.13);
+  --g287-shadow: 0 4px 15px rgba(35,40,49,.045),
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 1px 0 0 rgba(255,255,255,.37),
+    inset 0 -1px 0 rgba(255,255,255,.16);
+  --g287-inset-shadow: inset 0 1px 0 rgba(255,255,255,.64),
+    inset 0 -1px 0 rgba(82,71,43,.035);
+  --g287-sidebar: rgba(255,255,252,.32);
+  --g287-header: rgba(255,255,255,.32);
+  --g287-header-solid: #f7f8fa;
+  --g287-logout: #233850;
+  --g287-logout-bg: rgba(35,56,80,.10);
+  --g287-toggle: #233850;
+  --g287-toggle-icon: #ffffff;
+  --g287-fog-core: rgba(0,0,0,.14);
+  --g287-fog-mid: rgba(0,0,0,.115);
+  --g287-fog-edge: rgba(0,0,0,.034);
+  --g287-line-strength: .30;
+  --g287-particle-strength: .25;
+  --g287-track: rgba(77,86,99,.13);
+}
+
+/* Feed legacy token-based styles as well as the explicit card rules below.
+ * Keep this off the homepage, whose approved tokens already own its widgets. */
+html body.ptech-glass-v287:not(.ptech-home) {
+  --p264-page: var(--g287-page);
+  --p264-surface: var(--g287-surface);
+  --p264-surface-strong: var(--g287-control);
+  --p264-inset: var(--g287-inset);
+  --p264-border: var(--g287-border);
+  --p264-border-strong: var(--g287-gold);
+  --p264-ink: var(--g287-ink);
+  --p264-muted: var(--g287-muted);
+  --p264-accent: var(--g287-gold);
+  --p264-accent-deep: var(--g287-gold);
+  --p264-primary: var(--g287-primary);
+  --p264-primary-ink: var(--g287-primary-ink);
+  --p264-shadow: var(--g287-shadow);
+  --p264-focus: var(--g287-gold);
+  --lg-card: var(--g287-surface);
+  --lg-card-soft: var(--g287-inset);
+  --lg-text: var(--g287-ink);
+  --lg-muted: var(--g287-muted);
+  --lg-border: var(--g287-border);
+  --lg-border-strong: var(--g287-gold);
+  --lg-gold: var(--g287-gold);
+  --lg-gold-deep: var(--g287-gold);
+  --lg-gold-soft: var(--g287-gold-soft);
+  --lg-shadow: var(--g287-shadow);
+  --lg-shadow-soft: var(--g287-inset-shadow);
+  --ui-bg: var(--g287-page);
+  --ui-bg-top: var(--g287-page);
+  --ui-bg-bottom: var(--g287-page);
+  --ui-card: var(--g287-surface);
+  --ui-card-end: var(--g287-surface);
+  --ui-card-inset: var(--g287-inset);
+  --ui-border: var(--g287-border);
+  --ui-text: var(--g287-ink);
+  --ui-muted: var(--g287-muted);
+  --ui-muted-soft: var(--g287-muted);
+  --ui-copper: var(--g287-gold);
+  --ui-copper-light: var(--g287-gold);
+  --ui-copper-soft: var(--g287-gold-soft);
+  --ui-header: var(--g287-header);
+  --ui-sidebar-text: var(--g287-ink);
+  --ui-sidebar-muted: var(--g287-muted);
+  --ui-sidebar-active: var(--g287-gold-soft);
+  --ui-shadow: var(--g287-shadow);
+  --bg: var(--g287-page);
+  --text: var(--g287-ink);
+  --muted: var(--g287-muted);
+  --border: var(--g287-border);
+  background: var(--g287-page) !important;
+  color: var(--g287-ink);
+  color-scheme: dark;
+}
+html[data-theme="light"] body.ptech-glass-v287:not(.ptech-home),
+html body.ptech-glass-v287.light-mode:not(.ptech-home) { color-scheme: light; }
+
+html body.ptech-glass-v287:not(.ptech-home) :is(.desktop-main,.revision-page) {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .desktop-main::before,
+html body.ptech-glass-v287:not(.ptech-home) .desktop-main::after { content: none !important; }
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-content,.approve-content,.revision-content) {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .revision-page {
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .ptech-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: radial-gradient(ellipse max(82vw, 620px) 740px at 72% min(42vh, 560px),
+    var(--g287-fog-core) 0%,var(--g287-fog-mid) 28%,var(--g287-fog-edge) 66%,transparent 100%),
+    var(--g287-page);
+}
+html body.ptech-glass-v287:not(.ptech-home) .ptech-gold-line {
+  position: absolute;
+  left: var(--line-x);
+  top: var(--line-y);
+  width: clamp(320px,var(--line-width),1180px);
+  height: 22px;
+  opacity: calc(var(--g287-line-strength) * .55);
+  transform: translate3d(-50%,-50%,0) rotate(var(--line-angle));
+  background: radial-gradient(ellipse closest-side,rgba(221,186,111,.32),rgba(205,170,94,.12) 52%,transparent 100%);
+  animation: ptechClientGoldLineDrift var(--line-duration) ease-in-out var(--line-delay) infinite;
+}
+html body.ptech-glass-v287:not(.ptech-home) .ptech-gold-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg,transparent,rgba(192,155,75,.45) 22%,rgba(238,204,130,.86) 52%,rgba(192,155,75,.36) 78%,transparent);
+  filter: blur(.5px);
+}
+@keyframes ptechClientGoldLineDrift {
+  0%,100% { opacity: calc(var(--g287-line-strength) * .42); transform: translate3d(-50%,-50%,0) rotate(var(--line-angle)); }
+  50% { opacity: var(--g287-line-strength); transform: translate3d(calc(-50% + var(--line-drift-x)),calc(-50% + var(--line-drift-y)),0) rotate(var(--line-angle)); }
+}
+/* Page controllers still create their historic copper decorations. Hide those
+ * layers so only the approved shared blue streaks and faint gold lines show. */
+html body.ptech-glass-v287:not(.ptech-home) :is(
+  .projects-particles,.project-particles,.documents-particles,
+  .profile-particles,.messages-particles,.upload-particles
+) {
+  display: none !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) :is(
+  .projects-particles,.project-particles,.documents-particles,
+  .profile-particles,.messages-particles,.upload-particles
+) > * { animation-play-state: paused !important; }
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-particles {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  opacity: var(--g287-particle-strength) !important;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-particle {
+  position: absolute;
+  top: var(--particle-top);
+  left: -130px;
+  width: var(--particle-width);
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg,transparent,rgba(66,145,238,.24),rgba(86,169,255,.68)) !important;
+  box-shadow: none !important;
+  animation: ptechClientParticleMove var(--particle-duration) linear var(--particle-delay) infinite;
+}
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-particle::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #68b2ff !important;
+  box-shadow: 0 0 7px rgba(68,149,255,.34) !important;
+}
+@keyframes ptechClientParticleMove {
+  0% { transform: translate3d(0,0,0); opacity: 0; }
+  10%,90% { opacity: var(--particle-opacity); }
+  100% { transform: translate3d(calc(100vw + 260px),0,0); opacity: 0; }
+}
+html body.ptech-glass-v287[data-ptech-atmosphere-paused="true"] :is(.ptech-gold-line,.dashboard-particle) { animation-play-state: paused !important; }
+
+/* Shared shell. Header/dock filters sample the actual page behind them, while
+ * their foreground labels/icons stay opaque, crisp and clickable. */
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-header,.revision-header) {
+  background: var(--g287-header) !important;
+  border-color: var(--g287-border) !important;
+  color: var(--g287-ink) !important;
+  box-shadow: 0 3px 16px rgba(0,0,0,.035),inset 0 1px 0 var(--g287-edge),inset 0 -1px 0 rgba(0,0,0,.035) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .revision-header { position: relative; z-index: 1; }
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header.p283-native-backdrop { backdrop-filter: var(--p283-live-filter) !important; }
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header :is(.dashboard-mobile-brand strong,.header-page-title strong,#userTop) { color: var(--g287-ink) !important; }
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header :is(.dashboard-mobile-brand > span,.header-eyebrow) { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header .user-avatar {
+  background: #ffffff !important;
+  border: 1px solid #171a20 !important;
+  color: #171a20 !important;
+  box-shadow: none !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header .user-avatar svg {
+  fill: none !important;
+  stroke: #171a20 !important;
+  stroke-width: 1.6;
+}
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header #logoutButton.logout-button {
+  color: var(--g287-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: color .18s ease,background-color .18s ease !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-header,.revision-header) .theme-switch .theme-slider {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-header,.revision-header) .theme-switch .theme-slider::before {
+  background: var(--g287-toggle) !important;
+  color: var(--g287-toggle-icon) !important;
+  box-shadow: 0 2px 5px rgba(16,25,36,.14),inset 0 1px 0 rgba(255,255,255,.24) !important;
+  border-color: rgba(255,255,255,.22) !important;
+}
+html body.ptech-glass-v287.portal-desktop:not(.ptech-home) .desktop-sidebar {
+  background: var(--g287-sidebar) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: 1px 0 10px rgba(30,35,42,.018) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar::before,
+html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar::after { content: none !important; }
+html body.ptech-glass-v287.portal-desktop:not(.ptech-home) .desktop-sidebar .sidebar-brand .brand-logo,
+html body.ptech-glass-v287:not(.ptech-home) .revision-header .brand-logo {
+  background: rgba(255,255,255,.68) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: 0 2px 8px rgba(29,34,41,.06),inset 0 1px 0 #fff !important;
+  color: #233850 !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link {
+  border: 1px solid transparent !important;
+  color: var(--g287-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: transform .2s ease,border-color .2s ease,background-color .2s ease !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link:is(.active,[aria-current="page"]) {
+  border-color: color-mix(in srgb,var(--g287-gold) 53%,transparent) !important;
+  background: var(--g287-gold-soft) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.36) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link::before { content: none !important; }
+
+/* Controls have the same translucent material, with a navy primary action.
+ * No blanket rule touches checkboxes, switches, disabled opacity or images. */
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-content,.approve-content,.upload-overlay,.modal-backdrop,.revision-page,.approval-dialog) :is(
+  .upload-launch-button,.upload-submit-button,.task-button-primary,.bronze-button,
+  .primary-btn,.v1614-new-message,.document-open-button,.approval-button.primary,
+  .dialog-confirm,.submit-revision-button
+):not(:disabled):not([aria-disabled="true"]) {
+  background: var(--g287-primary) !important;
+  color: var(--g287-primary-ink) !important;
+  border-color: rgba(209,226,244,.32) !important;
+  box-shadow: 0 3px 10px rgba(18,32,47,.12),inset 0 1px 0 rgba(255,255,255,.26) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-content,.approve-content,.upload-overlay,.modal-backdrop,.revision-page,.approval-dialog) :is(
+  .outline-button,.secondary-btn,.task-button-secondary,.document-download-button,
+  .project-back,.back-link,.dialog-cancel,.approval-button.secondary,
+  .revision-back,.close-button,.tool-button,.upload-close-button,.modal-close
+):not(:disabled):not([aria-disabled="true"]) {
+  background: var(--g287-control) !important;
+  color: var(--g287-ink) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) :is(input,select,textarea)::placeholder { color: var(--g287-muted) !important; opacity: .84; }
+html body.ptech-glass-v287:not(.ptech-home) select option { background: var(--g287-solid); color: var(--g287-ink); }
+html body.ptech-glass-v287:not(.ptech-home) :is(a,button,input,textarea,select,summary):focus-visible {
+  outline: 2px solid var(--g287-gold) !important;
+  outline-offset: 3px !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .dashboard-header #logoutButton:focus-visible {
+  color: var(--g287-logout) !important;
+  background: var(--g287-logout-bg) !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link:hover {
+    border-color: var(--g287-gold) !important;
+    background: var(--g287-gold-soft) !important;
+    transform: translateX(4px) !important;
+  }
+  html body.ptech-glass-v287:not(.ptech-home) .dashboard-header #logoutButton.logout-button:hover {
+    color: var(--g287-logout) !important;
+    background: var(--g287-logout-bg) !important;
+  }
+  html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-content,.approve-content,.upload-overlay,.modal-backdrop,.revision-page,.approval-dialog) :is(
+    .upload-launch-button,.upload-submit-button,.task-button-primary,.bronze-button,
+    .primary-btn,.v1614-new-message,.document-open-button,.approval-button,.dialog-confirm,
+    .submit-revision-button,.outline-button,.secondary-btn,.task-button-secondary,
+    .document-download-button,.project-back,.back-link,.dialog-cancel,.revision-back,
+    .close-button,.tool-button,.upload-close-button,.modal-close
+  ):hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--g287-gold) !important; }
+}
+
+/* Optional bounded rim canvases on explicitly audited outer cards only.
+ * The native center remains live; no copied text/image is painted into it. */
+html body.ptech-glass-v287:not(.ptech-home) :is(.desktop-main,.revision-page) > .ptech-gold-scene {
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  display: block !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  visibility: hidden !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .ptech-liquid-surface { isolation: isolate !important; }
+html body.ptech-glass-v287:not(.ptech-home) .ptech-liquid-positioned { position: relative; }
+html body.ptech-glass-v287:not(.ptech-home) .ptech-liquid-surface > canvas.ptech-liquid-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  visibility: hidden !important;
+}
+html body.ptech-glass-v287:not(.ptech-home) .ptech-liquid-surface[data-ptech-liquid-ready="true"] > canvas.ptech-liquid-canvas { visibility: inherit !important; }
+
+
+/* PAGE MATERIALS FOLLOW — explicitly scoped to existing semantic cards. */
+
+/* V28.7 — project lists/details, tasks, documents and document upload.
+   Appearance only. Dimensions, layout, progress values, semantic status colors,
+   disabled controls, images, native inputs and JavaScript behavior remain owned
+   by the original page styles. This fragment is loaded after the V26.4 skin. */
+
+/* Primary surfaces, including cards generated after the initial page load. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-total-box, .projects-toolbar, .project-card, .project-detail-hero,
+  .activities-detail-card, .deadline-card, .task-summary, .task-card,
+  .documents-toolbar, .documents-panel
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+
+/* These are layout holders, not another painted sheet behind the real card.
+   Target the project page's sections without affecting home/other sections. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .dashboard-section:has(> .activities-detail-card),
+  .dashboard-section:has(> #projectDeadlineDetails),
+  .activities-detail-card > .activities-card,
+  .project-detail-hero > .project-actions-card
+),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-screen-content {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove the old opaque/copper decorative rings without moving their hosts. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-card, .project-detail-hero, .documents-panel
+)::before,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-info-panel::before,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-info-panel::after {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Nested information surfaces keep a quieter glass material. Status badges,
+   activity nodes, progress fills and overdue/done colors are not included. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-info, .project-progress, .project-stats > .stat-card,
+  .package-info-card, .activities-card > .activity-item, .activity-row,
+  .activity-date-pill, .deadline-main-date, .deadline-meta-item,
+  .document-card, .document-main, .documents-count,
+  .package-info-badge, .task-pill
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .activity-row::before {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-card-footer, .task-card-actions
+) { border-color: var(--g287-border) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-progress-track, .project-stats .progress-container
+) {
+  background: var(--g287-control) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+
+/* Empty and loading cards remain visibly distinct from clickable content. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-loading, .projects-empty, .task-empty, .documents-empty,
+  #projectDetail > .empty-state, .activities-card > .empty-state,
+  #projectDeadlineDetails > .empty-state
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-muted) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+
+/* Icons are ordinary foreground content; SVG shapes/images are not filtered. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-icon, .project-stats .stat-icon, .project-action-icon,
+  .activities-main-icon, .deadline-main-icon,
+  .documents-panel-icon, .document-icon
+) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-edge) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+
+/* The same readable foreground tokens on each of the four page types. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-page-header h1, .projects-total-box strong,
+  .project-title-block h2, .project-title-area h2, .project-info strong,
+  .project-progress-top strong, .project-stats .stat-card strong,
+  .package-info-card h3, .package-info-badge, .package-feature,
+  .project-action-button strong, .activities-heading-left h3,
+  .activity-title, .activity-date-pill, .deadline-title-wrap h3,
+  .deadline-main-date, .deadline-meta-item strong,
+  .task-intro h1, .task-summary strong, .task-card h2,
+  .documents-page-header h1, .documents-panel-heading h2,
+  .documents-count, .document-info strong
+) { color: var(--g287-ink) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-page-header p, .projects-total-box span,
+  .project-title-block p, .project-title-area p, .project-info span,
+  .project-update, .project-progress-top, .project-stats .stat-label,
+  .package-info-label, .package-info-description, .project-action-button small,
+  .activities-heading-left p, .activity-description,
+  .deadline-title-wrap p, .deadline-meta-label, .deadline-meta-item small,
+  .task-intro p, .task-summary span, .task-card p, .task-filters label,
+  .documents-page-header p, .documents-panel-heading span,
+  .documents-panel-heading p, .documents-count-wrap > span,
+  .document-info > span, .document-info small, .document-unavailable
+) { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content
+  .task-pill:not(.done):not(.due):not(.overdue) {
+  color: var(--g287-ink) !important;
+}
+
+/* Filter/search controls use material only; native select/input behavior stays. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-search input, .projects-toolbar select,
+  .documents-search-wrap input, .documents-toolbar select, .task-filters select
+):not(:disabled) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-search input, .documents-search-wrap input
+)::placeholder { color: var(--g287-muted) !important; }
+
+/* Actions share the translucent navy CTA or the neutral glass control. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .upload-launch-button, .task-button-primary, .document-open-button
+):not(:disabled),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay
+  .upload-submit-button:not(:disabled) {
+  background: var(--g287-primary) !important;
+  border-color: var(--g287-edge) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-primary-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-back, .project-action-button,
+  .task-button-secondary, .document-download-button
+):not(:disabled),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-cancel-button, .upload-close-button, .upload-remove-file
+):not(:disabled) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+
+/* This is text inside the whole clickable project card, not another button. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .project-card .project-open {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--g287-ink) !important;
+}
+
+/* Informational banners get the material but keep semantic border/text colors. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .task-notice, .documents-message
+),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-status {
+  background: var(--g287-inset) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content
+  :is(.task-notice, .documents-message):not(.error):not(.success),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay
+  .upload-status:not(.error):not(.success) {
+  border-color: var(--g287-border) !important;
+  color: var(--g287-ink) !important;
+}
+
+/* Full-screen upload: retain sticky header, scroll, focus trap and busy states. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay {
+  background: var(--g287-modal) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-screen-header, .upload-info-panel, .upload-section, .upload-form-footer
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-summary, .upload-how-item > span, .upload-step,
+  .upload-dropzone, .upload-dropzone-icon, .upload-selected-file
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-summary-row {
+  border-color: var(--g287-border) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-info-rule {
+  background: var(--g287-border) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-screen-brand-text strong, .upload-info-eyebrow, .upload-info-panel h2,
+  .upload-how-title, .upload-summary-eyebrow, .upload-summary-row strong,
+  .upload-form-intro h3, .upload-section-heading h4,
+  .upload-field label, .upload-dropzone-label strong, .upload-selected-info strong
+) { color: var(--g287-ink) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-info-description, .upload-how-item p, .upload-summary-row > span,
+  .upload-info-small, .upload-form-intro p, .upload-section-heading p,
+  .optional-label, .upload-dropzone-label > span:not(.upload-dropzone-icon),
+  .upload-dropzone-label small, .upload-selected-info span,
+  .upload-note-counter, .upload-form-footer p
+) { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-field
+  :is(input:not([type="file"]):not([type="checkbox"]), select, textarea):not(:disabled) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-ink) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) !important;
+  backdrop-filter: blur(var(--g287-blur)) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-field
+  :is(input, textarea)::placeholder { color: var(--g287-muted) !important; }
+
+/* Gold focus/drag outline is paint only and does not resize the controls. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .projects-search input, .projects-toolbar select, .documents-search-wrap input,
+  .documents-toolbar select, .task-filters select
+):not(:disabled):focus,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay .upload-field
+  :is(input:not([type="file"]):not([type="checkbox"]), select, textarea):not(:disabled):focus {
+  border-color: var(--g287-gold) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay
+  .upload-dropzone:has(.upload-file-input:not(:disabled)):is(:hover, .drag-over, :focus-within) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-gold) !important;
+}
+
+/* Populated interactive content gains an outline, never a hover lift. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-card[href],
+  .task-card:has(a[href], button:not(:disabled)),
+  .document-card:has(.document-actions a[href])
+):is(:hover, :focus-within) {
+  border-color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .project-card[href], .document-card
+):hover {
+  transform: none !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .project-card[href]:hover {
+  box-shadow: var(--g287-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .document-card:hover {
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content
+  .project-action-button:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-gold) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  transform: none !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content
+  .activities-card > .activity-item:hover .activity-row {
+  background: var(--g287-inset) !important;
+  transform: none !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .upload-launch-button, .task-button, .document-open-button, .document-download-button,
+  .project-back
+):not(:disabled):is(:hover, :focus-visible),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay :is(
+  .upload-submit-button, .upload-cancel-button, .upload-close-button, .upload-remove-file
+):not(:disabled):is(:hover, :focus-visible) {
+  border-color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .upload-overlay
+  .upload-selected-file:has(.upload-remove-file:not(:disabled)):is(:hover, :focus-within) {
+  border-color: var(--g287-gold) !important;
+}
+
+
+/* V28.7 · Messages, profile, design approval and standalone revision.
+ * Append after the shared V28.7 materials and existing page styles.
+ * This fragment changes surfaces and foreground colors, not layout or handlers.
+ * Native backdrop blur stays behind text/images. Optional rims belong only to
+ * the safe outer hosts listed in messages_profile_approval_inventory.json.
+ */
+
+html body.ptech-glass-v287 {
+  --g287-chat-incoming: rgba(126,148,176,.11);
+  --g287-chat-outgoing: rgba(211,171,92,.17);
+  --g287-chat-outgoing-edge: rgba(219,180,104,.38);
+  --g287-chat-incoming-solid: #252e39;
+  --g287-chat-outgoing-solid: #443928;
+  --g287-feedback-success: #b5ead0;
+  --g287-feedback-success-fill: rgba(27,83,55,.24);
+  --g287-feedback-success-edge: rgba(114,189,143,.38);
+  --g287-feedback-error: #ffc3b9;
+  --g287-feedback-error-fill: rgba(128,54,56,.20);
+  --g287-feedback-error-edge: rgba(226,134,132,.38);
+}
+html[data-theme="light"] body.ptech-glass-v287,
+html body.ptech-glass-v287.light-mode {
+  --g287-chat-incoming: rgba(255,255,255,.12);
+  --g287-chat-outgoing: rgba(214,174,90,.16);
+  --g287-chat-outgoing-edge: rgba(161,121,42,.30);
+  --g287-chat-incoming-solid: #f0f0ed;
+  --g287-chat-outgoing-solid: #eee2ca;
+  --g287-feedback-success: #1d5d3d;
+  --g287-feedback-success-fill: rgba(205,239,218,.30);
+  --g287-feedback-success-edge: rgba(53,119,76,.30);
+  --g287-feedback-error: #8b3028;
+  --g287-feedback-error-fill: rgba(255,224,219,.32);
+  --g287-feedback-error-edge: rgba(169,72,61,.30);
+}
+
+/* Messages: retain the workspace flex sizing, scroll logs and FAQ disclosure.
+ * The content wrapper stays clear so it cannot cover the glass outer shell. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page {
+  --v27-paper: var(--g287-surface);
+  --v27-page-soft: var(--g287-inset);
+  --v27-inset: var(--g287-inset);
+  --v27-tint: var(--g287-control);
+  --v27-ink: var(--g287-ink);
+  --v27-muted: var(--g287-muted);
+  --v27-border: var(--g287-border);
+  --v27-gold: var(--g287-gold);
+  --v27-gold-strong: var(--g287-gold);
+  --v27-gold-wash: var(--g287-chat-outgoing);
+  --v27-shadow: var(--g287-shadow);
+  --v27-my-bubble: var(--g287-chat-outgoing);
+  --v27-team-bubble: var(--g287-chat-incoming);
+  --text: var(--g287-ink);
+  --muted: var(--g287-muted);
+  --bronze: var(--g287-gold);
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .chat-workspace-inline.chat-workspace, .help-policy.v27-help
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .chat-panel, .chat-body, .help-policy-content, .chat-empty
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .chat-panel, .chat-empty
+) { border: 0 !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .conversation-rail, .chat-header, .chat-compose, .chat-footer, .suggestions,
+  .help-policy-summary
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .conversation-option, .help-card, .answer-card,
+  .v1614-communication-rules, .billing-notice, .chat-notice
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .conversation-option:is(.active,[aria-pressed="true"]) {
+  background: var(--g287-chat-outgoing) !important;
+  border-color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .message-bubble {
+  background: var(--g287-chat-incoming) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-message.user .message-bubble {
+  background: var(--g287-chat-outgoing) !important;
+  border-color: var(--g287-chat-outgoing-edge) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .conversation-symbol, .chat-logo, .message-avatar, .welcome-icon,
+  .v27-empty-symbol, .v27-help-title-icon, .help-policy-chevron,
+  .help-card > .help-icon, .billing-notice > span
+) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .chat-compose textarea, .v1614-attach-link, .v1614-help-info, .suggestions button
+) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+/* This ID-bearing legacy rule has an !important gradient in V27. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-compose button#sendChatMessage {
+  background: var(--g287-primary) !important;
+  border-color: var(--g287-border) !important;
+  color: var(--g287-primary-ink) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .message-sender, .message-time, .chat-empty, .chat-footer,
+  .chat-header-info > span, .chat-welcome p
+) { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-compose textarea::placeholder {
+  color: var(--g287-muted) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page :is(
+  .conversation-option, .help-card
+):is(:hover,:focus-visible),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .message-bubble:hover,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-message.user .message-bubble:hover {
+  border-color: var(--g287-gold) !important;
+  transform: none !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .help-policy-summary:hover {
+  background: var(--g287-inset) !important;
+  box-shadow: inset 0 0 0 1px var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-notice.error {
+  background: var(--g287-feedback-error-fill) !important;
+  border-color: var(--g287-feedback-error-edge) !important;
+  color: var(--g287-feedback-error) !important;
+}
+
+/* Profile: card rows and preference controls retain their existing grids,
+ * focus targets, checked styling, status colors and narrow-screen stacking. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .profile-hero, .profile-stats, .profile-section
+),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal {
+  --text: var(--g287-ink);
+  --muted: var(--g287-muted);
+  --bronze: var(--g287-gold);
+  --profile-label: var(--g287-muted);
+  --profile-card-border: var(--g287-border);
+  --profile-inner-border: var(--g287-border);
+  --profile-inner-bg: var(--g287-inset);
+  --profile-avatar-bg: var(--g287-control);
+  --profile-avatar-text: var(--g287-ink);
+  --icon-bg: var(--g287-control);
+  --icon-text: var(--g287-gold);
+  --p264-ink: var(--g287-ink);
+  --p264-muted: var(--g287-muted);
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content :is(
+  .profile-hero, .profile-section, .profile-stats > .stat-card
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .profile-section :is(
+  .activity-item, .activity-empty, .pwa-notice, .push-device-card,
+  .notification-option
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .profile-hero .profile-avatar,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .profile-stats .stat-icon,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .profile-section :is(
+  .section-icon, .activity-icon, .push-device-icon
+) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .profile-hero .profile-avatar {
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .profile-section .details-list > div {
+  border-color: var(--g287-border) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .profile-section :is(
+  .section-header p, .details-list dt, .activity-item p, .activity-item time,
+  .activity-empty, .activity-note, .pwa-notice p, .push-device-title p,
+  .push-device-note, .notification-option small
+) { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .dashboard-content .profile-stats > a.stat-card:is(:hover,:focus-visible) {
+  border-color: var(--g287-gold) !important;
+  transform: none !important;
+  box-shadow: var(--g287-shadow) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .profile-section .activity-item:hover {
+  border-color: var(--g287-gold) !important;
+  transform: none !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .profile-section .notification-option:is(:hover,:focus-within) {
+  outline: 1px solid var(--g287-gold);
+  outline-offset: -1px;
+}
+/* Password overlay geometry and [hidden] rules remain in profile.css. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal .modal-dialog {
+  background: var(--g287-modal) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal :is(input[type="password"],input[type="text"]) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal .form-hint,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal input::placeholder {
+  color: var(--g287-muted) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) :is(.profile-section,#passwordModal) .form-status.error {
+  color: var(--g287-feedback-error) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) :is(.profile-section,#passwordModal) .form-status.success {
+  color: var(--g287-feedback-success) !important;
+}
+
+/* Approval: keep the uploaded image/PDF, zoom transforms and native dialog
+ * lifecycle untouched. The preview surface is blurred behind its children. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) :is(.approve-content,.approval-dialog) {
+  --surface: var(--g287-surface);
+  --surface-2: var(--g287-inset);
+  --surface-3: var(--g287-control);
+  --line: var(--g287-border);
+  --line-strong: var(--g287-border);
+  --text: var(--g287-ink);
+  --muted: var(--g287-muted);
+  --muted-2: var(--g287-muted);
+  --bronze: var(--g287-gold);
+  --bronze-tint: var(--g287-control);
+  --focus: var(--g287-gold);
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .approve-project-card, .design-section, .side-panel, .approval-actions
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .preview-toolbar, .design-preview, .info-intro, .side-tip, .preview-loading,
+  .approval-message
+) {
+  background: var(--g287-inset) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .design-header, .design-image-wrapper, .preview-bottom, .project-meta, .info-line
+) {
+  background: transparent !important;
+  border-color: var(--g287-border) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .project-icon, .panel-icon, .preview-tag:not(.approved),
+  .approve-status:not(.finished)
+),
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approval-dialog .dialog-icon {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .comment-panel textarea, .tool-button, .back-link
+) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content .comment-panel textarea::placeholder {
+  color: var(--g287-muted) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(.tool-button,.comment-panel textarea):not(:disabled):hover {
+  border-color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approval-dialog {
+  background: var(--g287-modal) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content :is(
+  .preview-tag.approved, .approve-status.finished, .approval-message.success
+) {
+  background: var(--g287-feedback-success-fill) !important;
+  border-color: var(--g287-feedback-success-edge) !important;
+  color: var(--g287-feedback-success) !important;
+}
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content .approval-message.error {
+  background: var(--g287-feedback-error-fill) !important;
+  border-color: var(--g287-feedback-error-edge) !important;
+  color: var(--g287-feedback-error) !important;
+}
+
+/* Revision has no desktop shell. Root styles its transparent page host and
+ * header; the three content cards below receive the same outer material. */
+html body.ptech-glass-v287 .revision-page {
+  --text: var(--g287-ink);
+  --muted: var(--g287-muted);
+  --border: var(--g287-border);
+  --orange: var(--g287-gold);
+  --orange-light: var(--g287-gold);
+  color: var(--g287-ink);
+}
+html body.ptech-glass-v287 .revision-page :is(
+  .revision-project-card, .revision-form-card, .conversation-card
+) {
+  background: var(--g287-surface) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287 .revision-page :is(.revision-status,.revision-back) {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  color: var(--g287-gold) !important;
+}
+html body.ptech-glass-v287 .revision-page .revision-status::before { background: currentColor; }
+html body.ptech-glass-v287 .revision-page #revisionMessage {
+  background: var(--g287-control) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287 .revision-page :is(.revision-field-label,.conversation-message p,.conversation-message-top strong) {
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287 .revision-page :is(.conversation-message-top span,.conversation-empty) {
+  color: var(--g287-muted) !important;
+}
+html body.ptech-glass-v287 .revision-page #revisionMessage::placeholder { color: var(--g287-muted) !important; }
+html body.ptech-glass-v287 .revision-page .conversation-message {
+  background: var(--g287-chat-incoming) !important;
+  border-color: var(--g287-border) !important;
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  color: var(--g287-ink) !important;
+}
+html body.ptech-glass-v287 .revision-page .conversation-message.client-message-item {
+  background: var(--g287-chat-outgoing) !important;
+  border-color: var(--g287-chat-outgoing-edge) !important;
+}
+html body.ptech-glass-v287 .revision-page .conversation-message:is(.client-message-item,.admin-message-item):hover {
+  border-color: var(--g287-gold) !important;
+  transform: none !important;
+}
+html body.ptech-glass-v287 .revision-page .revision-message {
+  box-shadow: var(--g287-inset-shadow) !important;
+  -webkit-backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+  backdrop-filter: blur(var(--g287-blur)) saturate(1.08) !important;
+}
+html body.ptech-glass-v287 .revision-page .revision-message.success {
+  background: var(--g287-feedback-success-fill) !important;
+  border-color: var(--g287-feedback-success-edge) !important;
+  color: var(--g287-feedback-success) !important;
+}
+html body.ptech-glass-v287 .revision-page .revision-message.error {
+  background: var(--g287-feedback-error-fill) !important;
+  border-color: var(--g287-feedback-error-edge) !important;
+  color: var(--g287-feedback-error) !important;
+}
+
+/* Existing input dimensions, textarea resize/scroll and disabled opacity stay
+ * in the page stylesheet. Gold focus rings provide a consistent visible target. */
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home).ptech-messages-v27 .messages-page .chat-compose textarea:focus,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) #passwordModal input:focus,
+html body.ptech-glass-v287.ptech-client-v264:not(.ptech-home) .approve-content .comment-panel textarea:focus,
+html body.ptech-glass-v287 .revision-page #revisionMessage:focus {
+  border-color: var(--g287-gold) !important;
+  outline: 2px solid var(--g287-gold) !important;
+  outline-offset: 2px;
+}
+
+
+
+/* Shared keyboard and platform fallbacks. No animation work is required for
+ * normal text, form controls or static images. */
+html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-header,.revision-header) .theme-switch:has(input:focus-visible) .theme-slider {
+  outline: 2px solid var(--g287-gold) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.ptech-glass-v287:not(.ptech-home) .ptech-gold-line {
+    animation: none !important;
+    opacity: calc(var(--g287-line-strength) * .55);
+    transform: translate3d(-50%,-50%,0) rotate(var(--line-angle));
+  }
+  html body.ptech-glass-v287:not(.ptech-home) .dashboard-particles { display: none !important; }
+  html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link {
+    transition: none !important;
+  }
+  html body.ptech-glass-v287:not(.ptech-home) .desktop-sidebar .sidebar-nav .sidebar-link:hover { transform: none !important; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html body.ptech-glass-v287,
+  html[data-theme="light"] body.ptech-glass-v287,
+  html body.ptech-glass-v287.light-mode {
+    --g287-surface: var(--g287-solid);
+    --g287-inset: var(--g287-solid-inset);
+    --g287-control: var(--g287-solid-inset);
+    --g287-modal: var(--g287-solid);
+    --g287-sidebar: var(--g287-solid);
+    --g287-header: var(--g287-header-solid);
+    --g287-chat-incoming: var(--g287-chat-incoming-solid);
+    --g287-chat-outgoing: var(--g287-chat-outgoing-solid);
+    --g287-blur: 0px;
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  html body.ptech-glass-v287,
+  html[data-theme="light"] body.ptech-glass-v287,
+  html body.ptech-glass-v287.light-mode {
+    --g287-surface: var(--g287-solid);
+    --g287-inset: var(--g287-solid-inset);
+    --g287-control: var(--g287-solid-inset);
+    --g287-modal: var(--g287-solid);
+    --g287-sidebar: var(--g287-solid);
+    --g287-header: var(--g287-header-solid);
+    --g287-chat-incoming: var(--g287-chat-incoming-solid);
+    --g287-chat-outgoing: var(--g287-chat-outgoing-solid);
+    --g287-blur: 0px;
+  }
+  html body.ptech-glass-v287:not(.ptech-home) .ptech-liquid-surface > canvas.ptech-liquid-canvas { display: none !important; }
+  html body.ptech-glass-v287:not(.ptech-home) :is(.dashboard-header,.revision-header,.dashboard-header.p283-native-backdrop) {
+    background: var(--g287-header-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

@@ -1,4 +1,4 @@
-/* PTech V28.3 — small progressive enhancement for LIVE page backdrops.
+/* PTech V28.7 — small progressive enhancement for LIVE page backdrops.
  * A generated displacement field bends the real content behind the header
  * and phone dock. It never copies/captures DOM or handles navigation/input.
  * Safari/iOS/Firefox use the native CSS blur material defined in the CSS.
@@ -19,7 +19,7 @@
     const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/iP(ad|hone|od)|Firefox|FxiOS|CriOS/.test(ua);
     if (!chromium || !window.CSS || !CSS.supports('backdrop-filter', 'url(#p283-live-test)')) return;
     const targets = [...document.querySelectorAll('nav.bottom-nav')];
-    if (document.body.classList.contains('ptech-home-glass-v28')) {
+    if (document.body.matches('.ptech-home-glass-v28,.ptech-glass-v287')) {
       const header = document.querySelector('.dashboard-header');
       if (header) targets.push(header);
     }

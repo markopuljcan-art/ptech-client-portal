@@ -1,12 +1,14 @@
-/* PTech V28.5 — optical rims over a smoky, animated CSS atmosphere.
+/* PTech V28.7 — client-card optical rims over the approved CSS atmosphere.
  * The static source only decorates edges; native backdrop-filter sees the
- * real moving gold bubbles and blue particles through transparent interiors.
- * DOM text, links, saved layout and authentication remain native.
+ * real moving gold light lines and blue particles through clear interiors.
+ * Existing home widgets retain their selectors. Other client pages use an
+ * audited outer-card allowlist; fields, chat bubbles and dialogs stay native.
+ * Text, links, saved layouts and authentication remain native.
  */
 (() => {
   'use strict';
 
-  const surfaceSelector = [
+  const homeSurfaceSelector = [
     '#portalHome .portal-welcome',
     '#portalHome .ptech-dashboard-grid > .ptech-widget',
     '.ptech-zoom-grid > .ptech-widget',
@@ -35,6 +37,28 @@
     '.portal-action-picker-selected-row',
     '.portal-adaptive-dialog-item'
   ].join(',');
+  const clientSurfaceSelector = [
+    '.projects-grid > .project-card',
+    '#projectDetail > .project-detail-hero',
+    '.dashboard-section > .activities-detail-card',
+    '#projectDeadlineDetails > .deadline-card',
+    '.task-intro > .task-summary',
+    '.task-list > .task-card',
+    '.dashboard-content > .documents-panel',
+    '.upload-screen-content > .upload-info-panel',
+    '.upload-form > .upload-section',
+    '.messages-page .chat-workspace-inline.chat-workspace',
+    '.messages-page .help-policy.v27-help',
+    '.profile-hero',
+    '.profile-section',
+    '.approve-content .approve-project-card',
+    '.approve-content .design-section',
+    '.approve-content .side-panel',
+    '.approve-content .approval-actions',
+    '.revision-page .revision-project-card',
+    '.revision-page .revision-form-card',
+    '.revision-page .conversation-card'
+  ].join(',');
   const canvasClass = 'ptech-liquid-canvas';
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   const round = n => Math.round(n * 4) / 4;
@@ -43,10 +67,33 @@
 
   // CSS owns the animation. This controller only pauses it when hidden or
   // reduced motion is requested, including when optional optics cannot start.
-  function initAtmosphere(body) {
+  function initAtmosphere(body, main, home) {
     if (stopAtmosphere) return;
+    let particles = null;
+    function ensureClientParticles() {
+      // Home script.js still owns its original particle layer. New pages get
+      // the same 34 streaks, in a decorative layer with no interactive content.
+      if (home || particles || reduced.matches || main.querySelector('.dashboard-particles')) return;
+      particles = document.createElement('div');
+      particles.className = 'dashboard-particles';
+      particles.setAttribute('aria-hidden', 'true');
+      particles.setAttribute('role', 'presentation');
+      particles.setAttribute('inert', '');
+      for (let i = 0; i < 34; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'dashboard-particle';
+        particle.style.setProperty('--particle-top', (2 + Math.random() * 96) + '%');
+        particle.style.setProperty('--particle-width', (35 + Math.random() * 65) + 'px');
+        particle.style.setProperty('--particle-duration', (13 + Math.random() * 11) + 's');
+        particle.style.setProperty('--particle-delay', (-Math.random() * 25) + 's');
+        particle.style.setProperty('--particle-opacity', String(.36 + Math.random() * .38));
+        particles.append(particle);
+      }
+      main.append(particles);
+    }
     const sync = () => {
       body.dataset.ptechAtmospherePaused = String(document.hidden || reduced.matches);
+      ensureClientParticles();
     };
     document.addEventListener('visibilitychange', sync);
     if (reduced.addEventListener) reduced.addEventListener('change', sync);
@@ -56,6 +103,7 @@
       if (reduced.removeEventListener) reduced.removeEventListener('change', sync);
       else if (reduced.removeListener) reduced.removeListener(sync);
       window.removeEventListener('pagehide', stop);
+      if (particles) particles.remove();
       delete body.dataset.ptechAtmospherePaused;
       stopAtmosphere = null;
     };
@@ -65,10 +113,12 @@
   }
 
   function init() {
-    const body = document.querySelector('body.ptech-home-glass-v28');
-    const main = body && body.querySelector('.desktop-main');
+    const body = document.querySelector('body.ptech-home-glass-v28,body.ptech-glass-v287');
+    const main = body && body.querySelector('.desktop-main,.revision-page');
     if (!main) return;
-    initAtmosphere(body);
+    const home = body.classList.contains('ptech-home-glass-v28');
+    const surfaceSelector = home ? homeSurfaceSelector : clientSurfaceSelector;
+    initAtmosphere(body, main, home);
     const optics = window.PTechLiquidOptics;
     if (!optics || body.dataset.ptechHomeGlassReady) return;
     body.dataset.ptechHomeGlassReady = 'true';
@@ -214,7 +264,7 @@
           const width = Math.max(1, rect.width - left - right);
           const height = Math.max(1, rect.height - top - bottom);
           const radius = clamp((parseFloat(style.borderTopLeftRadius) || 0) * Math.min(sx, sy) - Math.max(left, top), 0, Math.min(width, height) / 2);
-          const outer = element.matches('.portal-welcome,.ptech-widget,.ptech-widget-picker');
+          const outer = !home || element.matches('.portal-welcome,.ptech-widget,.ptech-widget-picker');
           const kind = outer ? 'outer' : 'inner';
           const originX = rect.left - mainRect.left + left;
           const originY = rect.top - mainRect.top + top;
@@ -275,7 +325,8 @@
             dirty = true;
           }
         } else if (target === body || target === document.documentElement || target === main ||
-            tracked.has(target) || target.closest('#portalHome,.ptech-zoom-grid')) dirty = true;
+            tracked.has(target) || target.closest('#portalHome,.ptech-zoom-grid') ||
+            (!home && target.closest('.dashboard-content,.approve-content,.revision-page,.upload-overlay,.modal-backdrop'))) dirty = true;
       }
       // Native widget reflow uses a 280ms Web Animations transform, beginning
       // on the next frame. It does not emit CSS transitionend events.
